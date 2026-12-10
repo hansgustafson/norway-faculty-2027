@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Disagreement &amp; Dignity: Norway 2027</title>
-<meta name="claude:search" content="Draft cohort website for a faculty seminar in Norway, August 2027. A day-by-day schedule grouped by place (Minnesota, Oslo, Utøya, Bergen) with times, venues, and items marked to be confirmed. Styled like a course travel site with a navy header, a route line, and notice boxes.">
-<!-- Draft cohort site, modeled on theo228-norway. Not shared yet. -->
-<!-- For GitHub Pages: copy this file into the new repo as index.html. -->
-
+<meta name="claude:search" content="Draft cohort website for a faculty seminar in Norway, August 2027. A day-by-day schedule grouped by place (Minnesota, Oslo, Utøya, Bergen) with times, venues, and items marked to be confirmed; speaker and partner engagements highlighted in red. Styled like a course travel site with a navy header and a route line.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -356,14 +353,31 @@
   .route li:not(.abroad)::before { border-color: var(--mn-green); }
   .leg:not(.abroad) .leg-title::before { border-color: var(--mn-green); }
   .leg:not(.abroad) .leg-title h3 { color: var(--mn-green); }
+</style>
 <style>
   /* Seminar additions */
-  .hero-photo.no-photo { height: auto; padding: 4.5rem 0 0; }
+  .hero-photo.no-photo { height: auto !important; padding: 1.5rem 0 0; }
   .hero-photo.no-photo::after { display: none; }
-  .hero-photo.no-photo .hero-text { position: static; padding: 0 1.25rem 2.75rem; }
-  .route { grid-template-columns: repeat(5, 1fr); }
+  .hero-photo.no-photo .hero-text { position: static; padding: 0 1.25rem 1.5rem; }
+  .hero-photo.no-photo h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); max-width: none; }
+  .hero-photo.no-photo .subtitle { margin-top: 0.4rem; font-size: 1.1rem; max-width: none; }
+  .hero { padding-bottom: 2rem; }
+  .route { margin-top: 2rem; grid-template-columns: repeat(5, 1fr); }
   @media (max-width: 760px) { .route { grid-template-columns: 1fr; gap: 1.1rem; } .route::before { top: 0.55rem; bottom: 2.6rem; left: 0.55rem; right: auto; border-top: 0; border-left: 2px solid var(--ink); } .route li { padding: 0 0 0 2.1rem; } }
-  .day .what + .what { margin-top: 0.35rem; }
+
+  /* Day rows: one line per item, engagements stand out */
+  .day .when { font-size: 1.15rem; }
+  .items { display: grid; gap: 0.35rem; }
+  .item { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.15rem 1rem; padding: 0.3rem 0.6rem; }
+  .item .t { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .item p { margin: 0; }
+  .item.eng { background: var(--white); border-left: 4px solid var(--red-strong); padding: 0.6rem 0.75rem; }
+  .item.eng .t { color: var(--red-strong); font-size: 1.05rem; }
+  .who { color: var(--red-strong); font-weight: 800; }
+  .venue { display: block; margin-top: 0.2rem; font-weight: 700; }
+  .venue .lbl { font-weight: 500; color: var(--fjord); }
+  .item.meal .t, .item.meal p { color: var(--fjord); }
+  @media (max-width: 640px) { .item { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -391,7 +405,6 @@
 <main>
 
   <section class="hero">
-
     <ol class="route" aria-label="Where we are, and when">
       <li><a href="#minnesota-before"><span class="place">Minnesota</span><span class="dates">June to Aug 6</span></a></li>
       <li class="abroad"><a href="#oslo"><span class="place">Oslo</span><span class="dates">Aug 7 to 12</span></a></li>
@@ -399,7 +412,6 @@
       <li class="abroad"><a href="#bergen"><span class="place">Bergen</span><span class="dates">Aug 14 to 16</span></a></li>
       <li><a href="#minnesota-after"><span class="place">Minnesota</span><span class="dates">Aug 16 on</span></a></li>
     </ol>
-
     <a class="today-jump" id="today-jump" href="#">See today's schedule</a>
   </section>
 
@@ -429,13 +441,16 @@
       <ul class="days">
         <li class="day" data-start="2027-06-01" data-end="2027-07-31">
           <div class="when">June and July</div>
-          <div><p class="where">St. Thomas, with a Zoom option <span class="tbc">(rooms to be confirmed)</span></p>
-          <p class="what">Three or four pre-trip sessions of 90 to 120 minutes, with short readings. Dates set with the cohort.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">Dates TBC</span><p>Three or four pre-trip sessions of 90 to 120 minutes, with short readings. Dates set with the cohort. <span class="venue"><span class="lbl">Where:</span> St. Thomas, with a Zoom option <span class="tbc">(rooms to be confirmed)</span></span></p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-06">
           <div class="when">Fri, Aug 6</div>
-          <div><p class="where">Minneapolis–St. Paul Airport (MSP)</p>
-          <p class="what">Meeting time and place <span class="tbc">(to be confirmed)</span>. 9:50 pm depart MSP on Delta 164 to Amsterdam <span class="tbc">(flights to be confirmed)</span>.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">Time TBC</span><p>Meet at Minneapolis–St. Paul Airport (MSP) <span class="tbc">(time and place to be confirmed)</span>.</p></div>
+            <div class="item"><span class="t">9:50 pm</span><p>Depart MSP on Delta 164 to Amsterdam <span class="tbc">(flights to be confirmed)</span>.</p></div>
+          </div>
         </li>
       </ul>
     </div>
@@ -445,34 +460,57 @@
       <ul class="days">
         <li class="day" data-start="2027-08-07">
           <div class="when">Sat, Aug 7</div>
-          <div><p class="where">Amsterdam to Oslo</p>
-          <p class="what">1 pm arrive Amsterdam. 4:50 pm depart Amsterdam on Delta 9392. 6:35 pm arrive Oslo. Take the Vy regional train to Oslo Central Station (tickets sent in advance) and walk to the <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-oslo">Radisson Blu Plaza</a> (<a href="https://www.google.com/maps/search/?api=1&amp;query=Sonja+Henies+plass+3%2C+Oslo">Sonja Henies plass 3</a>). Your 7-day Oslo transit pass waits at the hotel. Dinner on your own.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">1 pm</span><p>Arrive Amsterdam. 4:50 pm depart on Delta 9392.</p></div>
+            <div class="item"><span class="t">6:35 pm</span><p>Arrive Oslo. Take the Vy regional train to Oslo Central Station (tickets sent in advance) and walk to the <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-oslo">Radisson Blu Plaza</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Sonja+Henies+plass+3%2C+Oslo">Sonja Henies plass 3</a>. Your 7-day Oslo transit pass waits at the hotel.</p></div>
+            <div class="item meal"><span class="t">Evening</span><p>Dinner on your own.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-08">
           <div class="when">Sun, Aug 8</div>
-          <div><p class="where">Oslo; <a href="https://peace.no/">Nansen Center for Peace and Dialogue</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A5dhusgata+4%2C+Oslo">Rådhusgata 4</a></p>
-          <p class="what">10 am to 1 pm guided walking tour from the hotel lobby. Lunch on your own. 4 to 8 pm introduction to public dialogue with Christiane Seehausen at the Nansen office. Dinner <span class="tbc">(to be confirmed)</span>.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">10 am to 1 pm</span><p>Guided walking tour of Oslo from the hotel lobby. Lunch on your own.</p></div>
+            <div class="item eng"><span class="t">4 to 8 pm</span><p><span class="who">Christiane Seehausen, Nansen Center for Peace and Dialogue</span>. Introduction to public dialogue. <span class="venue"><span class="lbl">Where:</span> <a href="https://peace.no/">Nansen office</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A5dhusgata+4%2C+Oslo">Rådhusgata 4</a></span></p></div>
+            <div class="item meal"><span class="t">Evening</span><p>Dinner <span class="tbc">(to be confirmed)</span>.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-09">
           <div class="when">Mon, Aug 9</div>
-          <div><p class="where"><a href="https://www.nobelpeacecenter.org/en">Nobel Peace Center</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Brynjulf+Bulls+plass+1%2C+Oslo">Brynjulf Bulls plass 1</a>; afternoon venue <span class="tbc">(to be confirmed)</span></p>
-          <p class="what">9:30 to about 11:30 am. Guided tour with Bendik Egge and a stop in the Malala education room. Lunch on your own. Afternoon <span class="tbc">(time to be confirmed)</span>: Eliana Hercz, <a href="https://norskpen.no/">Norsk PEN</a> and UngYtring, on ytringsfrihet og ytringsansvar, freedom and responsibility of expression.</p>
-          <p class="what">7:30 pm welcome dinner at Festningen Restaurant, <a href="https://www.google.com/maps/search/?api=1&amp;query=Festningen+Restaurant%2C+Oslo">Akershus Fortress</a>, on the covered terrace. Bring a layer.</p></div>
+          <div class="items">
+            <div class="item eng"><span class="t">9:30 to 11:30 am</span><p><span class="who">Bendik Egge, Nobel Peace Center</span>. Guided tour and a stop in the Malala education room. <span class="venue"><span class="lbl">Where:</span> <a href="https://www.nobelpeacecenter.org/en">Nobel Peace Center</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Brynjulf+Bulls+plass+1%2C+Oslo">Brynjulf Bulls plass 1</a></span></p></div>
+            <div class="item meal"><span class="t">Midday</span><p>Lunch on your own.</p></div>
+            <div class="item eng"><span class="t">Afternoon <span class="tbc">TBC</span></span><p><span class="who">Eliana Hercz, Norsk PEN and UngYtring</span>. Ytringsfrihet og ytringsansvar, freedom and responsibility of expression. <span class="venue"><span class="lbl">Where:</span> <span class="tbc">to be confirmed</span></span></p></div>
+            <div class="item"><span class="t">7:30 pm</span><p>Welcome dinner at Festningen Restaurant, <a href="https://www.google.com/maps/search/?api=1&amp;query=Festningen+Restaurant%2C+Oslo">Akershus Fortress</a>, on the covered terrace. Bring a layer.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-10">
           <div class="when">Tue, Aug 10</div>
-          <div><p class="where"><a href="https://mf.no/en">MF Norwegian School of Theology, Religion and Society</a> <span class="tbc">(rooms to be confirmed)</span></p>
-          <p class="what">Morning <span class="tbc">(time to be confirmed)</span>: Sturla Stålsett, rector of MF, on det livssynsåpne samfunn, the worldview-open society. Lunch on your own. Afternoon <span class="tbc">(time to be confirmed)</span>: Dr. Lars Laird Iversen on uenighetsfellesskap, the community of disagreement. Evening free.</p></div>
+          <div class="items">
+            <div class="item eng"><span class="t">Morning <span class="tbc">TBC</span></span><p><span class="who">Sturla Stålsett, MF</span>. Det livssynsåpne samfunn, the worldview-open society. <span class="venue"><span class="lbl">Where:</span> <a href="https://mf.no/en">MF Norwegian School of Theology, Religion and Society</a> <span class="tbc">(room to be confirmed)</span></span></p></div>
+            <div class="item meal"><span class="t">Midday</span><p>Lunch on your own.</p></div>
+            <div class="item eng"><span class="t">Afternoon <span class="tbc">TBC</span></span><p><span class="who">Lars Laird Iversen, MF</span>. Uenighetsfellesskap, the community of disagreement. <span class="venue"><span class="lbl">Where:</span> <a href="https://mf.no/en">MF</a> <span class="tbc">(room to be confirmed)</span></span></p></div>
+            <div class="item meal"><span class="t">Evening</span><p>Free. Dinner on your own.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-11">
           <div class="when">Wed, Aug 11</div>
-          <div><p class="where">Oslo <span class="tbc">(venues to be confirmed)</span></p>
-          <p class="what">Morning <span class="tbc">(time to be confirmed)</span>: youth-led dialogue workshop with <a href="https://www.dialogpilotene.no/">Dialogpilotene</a>, led by Tonje Kristoffersen. Lunch on your own. 2 pm: Linda Noor, managing director of <a href="https://minotenk.no/">Minotenk</a>, with a panel from Muslimske veivisere <span class="tbc">(format to be confirmed)</span>. Evening <span class="tbc">(time to be confirmed)</span>: Dr. Anne Hege Grung, University of Oslo, on moral injury in dialogue. Dinner on your own.</p></div>
+          <div class="items">
+            <div class="item eng"><span class="t">Morning <span class="tbc">TBC</span></span><p><span class="who">Dialogpilotene, with Tonje Kristoffersen</span>. Youth-led dialogue workshop. <span class="venue"><span class="lbl">Where:</span> <span class="tbc">to be confirmed</span></span></p></div>
+            <div class="item meal"><span class="t">Midday</span><p>Lunch on your own.</p></div>
+            <div class="item eng"><span class="t">2 pm</span><p><span class="who">Linda Noor, Minotenk, with a panel from Muslimske veivisere</span>. <span class="tbc">Topic and format to be confirmed.</span> <span class="venue"><span class="lbl">Where:</span> <span class="tbc">to be confirmed</span></span></p></div>
+            <div class="item eng"><span class="t">Evening <span class="tbc">TBC</span></span><p><span class="who">Anne Hege Grung, University of Oslo</span>. Moral injury in dialogue. <span class="venue"><span class="lbl">Where:</span> <span class="tbc">to be confirmed</span></span></p></div>
+            <div class="item meal"><span class="t">Evening</span><p>Dinner on your own.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-12">
           <div class="when">Thu, Aug 12</div>
-          <div><p class="where"><a href="https://www.hlsenteret.no/">Center for Studies of the Holocaust and Religious Minorities (HL-senteret)</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Grande%2C+Huk+Aveny+56%2C+Oslo">Villa Grande, Huk Aveny 56, Bygdøy</a></p>
-          <p class="what">Check out of the Plaza by 8:30 am and bring all your luggage. Taxis to Bygdøy; the Center locks our suitcases in its office for the day. 9 am to 12 pm in the Old Library with Steinar Ims: the Center's educational work, a conversation with a speaker from Human-Etisk Forbund, and Jewish Pathfinders <span class="tbc">(speakers to be confirmed)</span>. Group lunch at the Center café <span class="tbc">(to be confirmed)</span>. Free time on Bygdøy. 4:30 pm minibus from the Center to the Utøya pier.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">By 8:30 am</span><p>Check out of the Plaza and bring all your luggage. Taxis to Bygdøy. The Center locks our suitcases in its office for the day.</p></div>
+            <div class="item eng"><span class="t">9 am to 12 pm</span><p><span class="who">Steinar Ims, HL-senteret</span>, with <span class="who">a speaker from Human-Etisk Forbund</span> and <span class="who">Jewish Pathfinders</span> <span class="tbc">(speakers to be confirmed)</span>. The Center's educational work and a conversation. <span class="venue"><span class="lbl">Where:</span> Old Library, <a href="https://www.hlsenteret.no/">HL-senteret</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Grande%2C+Huk+Aveny+56%2C+Oslo">Villa Grande, Huk Aveny 56, Bygdøy</a></span></p></div>
+            <div class="item eng"><span class="t">About 12 pm</span><p><span class="who">Sult, the HL-senteret café</span>. Group lunch <span class="tbc">(to be booked)</span>. <span class="venue"><span class="lbl">Where:</span> HL-senteret, Bygdøy</span></p></div>
+            <div class="item"><span class="t">Afternoon</span><p>Free time on Bygdøy.</p></div>
+            <div class="item"><span class="t">4:30 pm</span><p>Minibus from the Center to the Utøya pier.</p></div>
+          </div>
         </li>
       </ul>
     </div>
@@ -482,14 +520,18 @@
       <ul class="days">
         <li class="day" data-start="2027-08-12" data-end="2027-08-12">
           <div class="when">Thu, Aug 12</div>
-          <div><p class="where">Utøya</p>
-          <p class="what">5:30 pm boat to the island. It is an open boat, so we stand on deck with our luggage. Dinner on Utøya by 6:30 pm. Two people share a bedroom in the cabins.</p></div>
+          <div class="items">
+            <div class="item eng"><span class="t">5:30 pm</span><p><span class="who">Utøya</span>. Boat to the island. It is an open boat, so we stand on deck with our luggage. Dinner by 6:30 pm. Two people share a bedroom in the cabins. <span class="venue"><span class="lbl">Where:</span> Utøya pier, then the island</span></p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-13">
           <div class="when">Fri, Aug 13</div>
-          <div><p class="where">Utøya, then Oslo</p>
-          <p class="what">8 am breakfast. 9 am introduction. 9:45 am guided tour of the island. 11:30 am lunch. 12:15 pm how the Democracy Learning Centre developed after 22 July. 12:45 pm witness conversation, with a short break, to about 2:30 pm. 2:30 pm reflection on hate speech, democratic engagement, and our experiences. 3:30 pm boat back, then a shuttle to the Plaza in Oslo, where the hotel holds our luggage.</p>
-          <p class="what">Evening synthesis dinner near Oslo Central Station <span class="tbc">(venue to be confirmed)</span>. About 11 pm night train to Bergen <span class="tbc">(time to be confirmed)</span>. Two people share a compartment.</p></div>
+          <div class="items">
+            <div class="item eng"><span class="t">8 am to 3:30 pm</span><p><span class="who">Utøya, with Zamran Butt</span>. 8 am breakfast. 9 am introduction. 9:45 am guided tour of the island. 11:30 am lunch. 12:15 pm how the Democracy Learning Centre developed after 22 July. 12:45 pm witness conversation, with a short break, to about 2:30 pm. 2:30 pm reflection on hate speech, democratic engagement, and our experiences. <span class="venue"><span class="lbl">Where:</span> Utøya</span></p></div>
+            <div class="item eng"><span class="t">3:30 pm</span><p><span class="who">Utøya shuttle</span>. Boat back, then the shuttle to the Plaza in Oslo, where the hotel holds our luggage.</p></div>
+            <div class="item eng"><span class="t">Evening</span><p><span class="who">Synthesis dinner</span>. <span class="venue"><span class="lbl">Where:</span> near Oslo Central Station <span class="tbc">(venue to be confirmed)</span></span></p></div>
+            <div class="item"><span class="t">About 11 pm</span><p>Night train to Bergen <span class="tbc">(time to be confirmed)</span>. Two people share a compartment.</p></div>
+          </div>
         </li>
       </ul>
     </div>
@@ -497,20 +539,28 @@
     <div class="leg abroad" id="bergen">
       <div class="leg-title"><h3>Bergen</h3><span class="stay"><a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-bergen">Radisson Blu Royal</a>, Aug 14 to 16</span></div>
       <ul class="days">
-        <li class="day free" data-start="2027-08-14">
+        <li class="day" data-start="2027-08-14">
           <div class="when">Sat, Aug 14</div>
-          <div><p class="where">Bergen</p>
-          <p class="what">About 7 am arrive Bergen <span class="tbc">(time to be confirmed)</span>. Breakfast on your own; the Grand Hotel Terminus offers night-train passengers a discounted breakfast. Leave your bags at the <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-bergen">Radisson Blu Royal</a> (<a href="https://www.google.com/maps/search/?api=1&amp;query=Dreggsallmenningen+1%2C+Bergen">Dreggsallmenningen 1</a>, Bryggen). Check-in at 4 pm. The rest of the day is free.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">About 7 am</span><p>Arrive Bergen <span class="tbc">(time to be confirmed)</span>. Leave your bags at the <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-bergen">Radisson Blu Royal</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Dreggsallmenningen+1%2C+Bergen">Dreggsallmenningen 1</a>, Bryggen.</p></div>
+            <div class="item meal"><span class="t">Morning</span><p>Breakfast on your own. The Grand Hotel Terminus offers night-train passengers a discounted breakfast.</p></div>
+            <div class="item"><span class="t">4 pm</span><p>Hotel check-in. The rest of the day is free.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-15">
           <div class="when">Sun, Aug 15</div>
-          <div><p class="where">Radisson Blu Royal meeting room</p>
-          <p class="what">9 am to 12 pm. Bergen debrief with Hans and Ryan. No coffee is served; bring your own. Afternoon free, with optional excursions at your own cost. Evening farewell dinner at Bryggeloftet, <a href="https://www.google.com/maps/search/?api=1&amp;query=Bryggen+11%2C+Bergen">Bryggen 11</a> <span class="tbc">(time to be confirmed)</span>.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">9 am to 12 pm</span><p>Bergen debrief with Hans and Ryan. No coffee is served; bring your own. <span class="venue"><span class="lbl">Where:</span> Radisson Blu Royal meeting room</span></p></div>
+            <div class="item"><span class="t">Afternoon</span><p>Free, with optional excursions at your own cost.</p></div>
+            <div class="item"><span class="t">Evening <span class="tbc">TBC</span></span><p>Farewell dinner at Bryggeloftet, <a href="https://www.google.com/maps/search/?api=1&amp;query=Bryggen+11%2C+Bergen">Bryggen 11</a>.</p></div>
+          </div>
         </li>
         <li class="day" data-start="2027-08-16">
           <div class="when">Mon, Aug 16</div>
-          <div><p class="where">Bergen to Minneapolis–St. Paul</p>
-          <p class="what">Breakfast at the hotel. Minibus to Bergen Airport <span class="tbc">(time to be confirmed)</span>. 10:45 am depart Bergen on Delta 9466. 2:40 pm depart Amsterdam on Delta 165. 4:38 pm arrive MSP <span class="tbc">(flights to be confirmed)</span>.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">Morning <span class="tbc">TBC</span></span><p>Breakfast at the hotel, then the minibus to Bergen Airport.</p></div>
+            <div class="item"><span class="t">10:45 am</span><p>Depart Bergen on Delta 9466. 2:40 pm depart Amsterdam on Delta 165. 4:38 pm arrive MSP <span class="tbc">(flights to be confirmed)</span>.</p></div>
+          </div>
         </li>
       </ul>
     </div>
@@ -520,8 +570,9 @@
       <ul class="days">
         <li class="day" data-start="2027-08-17" data-end="2027-12-31">
           <div class="when">Fall 2027</div>
-          <div><p class="where">St. Thomas</p>
-          <p class="what">A brief reflective report and an update on your plan <span class="tbc">(date to be confirmed)</span>.</p></div>
+          <div class="items">
+            <div class="item"><span class="t">Date TBC</span><p>A brief reflective report and an update on your plan.</p></div>
+          </div>
         </li>
       </ul>
     </div>
