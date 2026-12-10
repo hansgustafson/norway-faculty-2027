@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Disagreement &amp; Dignity: Norway 2027</title>
+<meta name="claude:search" content="Draft cohort website for a faculty seminar in Norway, August 2027. A day-by-day schedule grouped by place (Minnesota, Oslo, Utøya, Bergen) with times, venues, and items marked to be confirmed. Styled like a course travel site with a navy header, a route line, and notice boxes.">
+<!-- Draft cohort site, modeled on theo228-norway. Not shared yet. -->
+<!-- For GitHub Pages: copy this file into the new repo as index.html. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --snow: #F4F7F9;
+    --white: #FFFFFF;
+    --ink: #212F63;
+    --fjord: #4F6D85;
+    --frost: #DCE5EC;
+    --red: #EF2D2F;
+    --red-strong: #C8102E;
+    --mn-green: #0B4938;
+    --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--snow);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  /* Header and navigation */
+  .site-header {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .site-header .inner {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+  }
+  .wordmark {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .wordmark span { font-weight: 400; opacity: 0.75; }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.97rem;
+    padding: 0.25rem 0;
+    display: inline-block;
+  }
+  nav a:hover { color: var(--white); text-decoration: underline; }
+  nav a[aria-current="page"] { border-bottom: 2px solid var(--white); }
+  nav a.emergency {
+    background: var(--red-strong);
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .emergency-mobile { display: none; }
+  @media (max-width: 720px) {
+    .site-header .inner { justify-content: space-between; }
+    .emergency-mobile {
+      display: inline-block;
+      color: var(--white);
+      text-decoration: none;
+      background: var(--red-strong);
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    nav li.nav-emergency { display: none; }
+    nav { width: 100%; overflow-x: auto; }
+    nav ul { flex-wrap: nowrap; padding-bottom: 0.25rem; }
+    nav a { white-space: nowrap; }
+  }
+
+  main { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Photo banner */
+  .hero-photo {
+    position: relative;
+    height: clamp(26rem, 68vh, 42rem);
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(33,47,99,0) 35%, rgba(33,47,99,0.88) 100%);
+  }
+  .hero-text {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 2.5rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    color: var(--white);
+  }
+  .hero-text .subtitle { color: rgba(255,255,255,0.88); }
+  .credit {
+    position: absolute;
+    z-index: 1;
+    right: 0.75rem;
+    bottom: 0.4rem;
+    margin: 0;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .credit a { color: inherit; }
+  @media (min-width: 900px) {
+    /* Widen the photo so the person sits right of the title */
+    .hero-photo img { inset: auto; top: 0; left: 0; width: 124%; height: 100%; object-position: 50% 12%; }
+    .hero-text h1 { font-size: clamp(2.6rem, 4.6vw, 3.9rem); max-width: 11ch; }
+  }
+  @media (max-width: 899px) {
+    /* On phones and tablets, the title sits below the photo */
+    .hero-photo { height: auto; }
+    .hero-photo img {
+      position: relative;
+      display: block;
+      height: clamp(15rem, 46vh, 26rem);
+      object-position: 50% 30%;
+    }
+    .hero-photo::after { display: none; }
+    .hero-text { position: static; padding: 1.5rem 1.25rem 2.25rem; }
+    .credit { top: 0.4rem; bottom: auto; }
+  }
+
+  .credit a:hover { color: var(--white); }
+
+  /* Hero */
+  .hero { padding: 0.5rem 0 2.75rem; }
+  .course-code { margin: 0 0 0.5rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 6.5vw, 4.4rem);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    text-shadow: 0 1px 12px rgba(33,47,99,0.35);
+  }
+  .subtitle {
+    margin: 1rem 0 0;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    color: var(--fjord);
+    max-width: 38ch;
+  }
+
+  /* Route line: the four legs of the course */
+  .route {
+    list-style: none;
+    margin: 2.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+  .route::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    right: 0.55rem;
+    border-top: 2px solid var(--ink);
+  }
+  .route li { position: relative; padding-top: 1.9rem; padding-right: 0.75rem; }
+  .route li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--snow);
+    border: 3px solid var(--ink);
+  }
+  .route li.abroad::before { background: var(--ink); }
+  .route a { text-decoration: none; display: block; }
+  .route .place { display: block; font-weight: 700; font-size: 1.15rem; }
+  .route .dates { display: block; color: var(--fjord); font-size: 0.95rem; }
+  .route a:hover .place { color: var(--red); }
+  @media (max-width: 640px) {
+    .route { grid-template-columns: 1fr; gap: 1.1rem; }
+    .route::before {
+      top: 0.55rem; bottom: 2.6rem; left: 0.55rem; right: auto;
+      border-top: 0; border-left: 2px solid var(--ink);
+    }
+    .route li { padding: 0 0 0 2.1rem; }
+  }
+
+  .today-jump {
+    display: none;
+    margin-top: 2rem;
+    background: var(--red-strong);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: 3px;
+  }
+  .today-jump.is-visible { display: inline-block; }
+  .today-jump:hover { color: var(--white); text-decoration: underline; }
+
+  /* Notices */
+  .notices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--frost);
+    border: 1px solid var(--frost);
+    margin: 0 0 3.5rem;
+  }
+  .notice { background: var(--white); padding: 1.25rem 1.25rem 1.4rem; }
+  .notice h2 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; }
+  .notice p { margin: 0; font-size: 0.98rem; }
+  @media (max-width: 860px) { .notices { grid-template-columns: 1fr; } }
+
+  /* Schedule */
+  .schedule-head { max-width: 42rem; margin-bottom: 1.5rem; }
+  .schedule-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+  .schedule-head p { margin: 0; color: var(--fjord); }
+
+  .leg { margin: 2.5rem 0 0; scroll-margin-top: 1rem; }
+  .leg-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0 0 0.75rem;
+    padding-left: 1.85rem;
+    position: relative;
+  }
+  .leg-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--snow);
+  }
+  .leg.abroad .leg-title::before { background: var(--ink); }
+  .leg-title h3 { margin: 0; font-size: 1.4rem; }
+  .leg-title .stay { color: var(--fjord); font-size: 0.97rem; }
+
+  .days { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--frost); }
+  .day {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.25rem 1.5rem;
+    padding: 1rem 0 1rem 0.9rem;
+    border-bottom: 1px solid var(--frost);
+    border-left: 4px solid transparent;
+    scroll-margin-top: 1rem;
+  }
+  .day .when { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .day .where { margin: 0 0 0.2rem; font-weight: 500; }
+  .day .what { margin: 0; max-width: 62ch; }
+  .day.free .what { color: var(--fjord); }
+  .day.is-today { background: var(--white); border-left-color: var(--red); }
+  .today-tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    background: var(--red-strong);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.05rem 0.45rem;
+    border-radius: 3px;
+    vertical-align: 0.1em;
+  }
+  .tbc { color: var(--fjord); font-style: italic; }
+  @media (max-width: 640px) {
+    .day { grid-template-columns: 1fr; padding-left: 0.75rem; }
+  }
+
+  /* Links */
+  .videos { margin: 4rem 0 0; padding: 2.5rem 0 0; border-top: 2px solid var(--ink); }
+  .videos h2 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+  .videos p { margin: 0 0 1.25rem; max-width: 42rem; }
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .video { position: relative; aspect-ratio: 16 / 9; background: var(--frost); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
+  .links { margin: 4rem 0 0; padding: 2.5rem 0 0; border-top: 2px solid var(--ink); }
+  .links h2 { margin: 0 0 1.25rem; font-size: 1.6rem; }
+  .link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 2.5rem;
+  }
+  .link-list li { border-bottom: 1px solid var(--frost); }
+  .link-list a { display: block; padding: 0.8rem 0; font-weight: 500; }
+  .link-list .note { display: block; font-weight: 400; color: var(--fjord); font-size: 0.93rem; }
+  @media (max-width: 640px) { .link-list { grid-template-columns: 1fr; } }
+
+  footer {
+    max-width: 68rem;
+    margin: 4rem auto 0;
+    padding: 1.5rem 1.25rem 3rem;
+    color: var(--fjord);
+    font-size: 0.93rem;
+    border-top: 1px solid var(--frost);
+  }
+  footer p { margin: 0 0 0.35rem; }
+  .route li:not(.abroad)::before { border-color: var(--mn-green); }
+  .leg:not(.abroad) .leg-title::before { border-color: var(--mn-green); }
+  .leg:not(.abroad) .leg-title h3 { color: var(--mn-green); }
+<style>
+  /* Seminar additions */
+  .hero-photo.no-photo { height: auto; padding: 4.5rem 0 0; }
+  .hero-photo.no-photo::after { display: none; }
+  .hero-photo.no-photo .hero-text { position: static; padding: 0 1.25rem 2.75rem; }
+  .route { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 760px) { .route { grid-template-columns: 1fr; gap: 1.1rem; } .route::before { top: 0.55rem; bottom: 2.6rem; left: 0.55rem; right: auto; border-top: 0; border-left: 2px solid var(--ink); } .route li { padding: 0 0 0 2.1rem; } }
+  .day .what + .what { margin-top: 0.35rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="index.html">Disagreement &amp; Dignity <span>Norway 2027</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Banner photo to come: a summer Oslo or fjord photo, same markup as the J-Term site. -->
+<section class="hero-photo no-photo">
+  <div class="hero-text">
+    <p class="course-code">CAS Faculty Seminar, August 6 to 16, 2027</p>
+    <h1>Disagreement &amp; Dignity</h1>
+    <p class="subtitle">Dialogue, Pluralism, and Moral Imagination in Norway</p>
+  </div>
+</section>
+
+<main>
+
+  <section class="hero">
+
+    <ol class="route" aria-label="Where we are, and when">
+      <li><a href="#minnesota-before"><span class="place">Minnesota</span><span class="dates">June to Aug 6</span></a></li>
+      <li class="abroad"><a href="#oslo"><span class="place">Oslo</span><span class="dates">Aug 7 to 12</span></a></li>
+      <li class="abroad"><a href="#utoya"><span class="place">Utøya</span><span class="dates">Aug 12 to 13</span></a></li>
+      <li class="abroad"><a href="#bergen"><span class="place">Bergen</span><span class="dates">Aug 14 to 16</span></a></li>
+      <li><a href="#minnesota-after"><span class="place">Minnesota</span><span class="dates">Aug 16 on</span></a></li>
+    </ol>
+
+    <a class="today-jump" id="today-jump" href="#">See today's schedule</a>
+  </section>
+
+  <section class="notices" aria-label="Before you go">
+    <div class="notice">
+      <h2>Flights</h2>
+      <p>St. Thomas books your flights through Riverdale Travel, its preferred agency. Details to come. Companions travel at their own cost and book their own flights.</p>
+    </div>
+    <div class="notice">
+      <h2>Rooms</h2>
+      <p>Single rooms with breakfast at the Radisson Blu Plaza in Oslo and the Radisson Blu Royal in Bergen. On Utøya, two people share a bedroom in a cabin. On the night train, two people share a compartment.</p>
+    </div>
+    <div class="notice">
+      <h2>Meals</h2>
+      <p>The seminar pays for the welcome, Utøya, synthesis, and farewell dinners, two lunches, and most breakfasts. Other meals are on your own. Each day below says which.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="schedule-title">
+    <div class="schedule-head">
+      <h2 id="schedule-title">Seminar schedule</h2>
+      <p>This is a draft. Times may still shift, and items marked "to be confirmed" are still being arranged.</p>
+    </div>
+
+    <div class="leg" id="minnesota-before">
+      <div class="leg-title"><h3>Minnesota</h3><span class="stay">Before we go</span></div>
+      <ul class="days">
+        <li class="day" data-start="2027-06-01" data-end="2027-07-31">
+          <div class="when">June and July</div>
+          <div><p class="where">St. Thomas, with a Zoom option <span class="tbc">(rooms to be confirmed)</span></p>
+          <p class="what">Three or four pre-trip sessions of 90 to 120 minutes, with short readings. Dates set with the cohort.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-06">
+          <div class="when">Fri, Aug 6</div>
+          <div><p class="where">Minneapolis–St. Paul Airport (MSP)</p>
+          <p class="what">Meeting time and place <span class="tbc">(to be confirmed)</span>. 9:50 pm depart MSP on Delta 164 to Amsterdam <span class="tbc">(flights to be confirmed)</span>.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="leg abroad" id="oslo">
+      <div class="leg-title"><h3>Oslo</h3><span class="stay"><a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-oslo">Radisson Blu Plaza</a>, Aug 7 to 12</span></div>
+      <ul class="days">
+        <li class="day" data-start="2027-08-07">
+          <div class="when">Sat, Aug 7</div>
+          <div><p class="where">Amsterdam to Oslo</p>
+          <p class="what">1 pm arrive Amsterdam. 4:50 pm depart Amsterdam on Delta 9392. 6:35 pm arrive Oslo. Take the Vy regional train to Oslo Central Station (tickets sent in advance) and walk to the <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-oslo">Radisson Blu Plaza</a> (<a href="https://www.google.com/maps/search/?api=1&amp;query=Sonja+Henies+plass+3%2C+Oslo">Sonja Henies plass 3</a>). Your 7-day Oslo transit pass waits at the hotel. Dinner on your own.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-08">
+          <div class="when">Sun, Aug 8</div>
+          <div><p class="where">Oslo; <a href="https://peace.no/">Nansen Center for Peace and Dialogue</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A5dhusgata+4%2C+Oslo">Rådhusgata 4</a></p>
+          <p class="what">10 am to 1 pm guided walking tour from the hotel lobby. Lunch on your own. 4 to 8 pm introduction to public dialogue with Christiane Seehausen at the Nansen office. Dinner <span class="tbc">(to be confirmed)</span>.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-09">
+          <div class="when">Mon, Aug 9</div>
+          <div><p class="where"><a href="https://www.nobelpeacecenter.org/en">Nobel Peace Center</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Brynjulf+Bulls+plass+1%2C+Oslo">Brynjulf Bulls plass 1</a>; afternoon venue <span class="tbc">(to be confirmed)</span></p>
+          <p class="what">9:30 to about 11:30 am. Guided tour with Bendik Egge and a stop in the Malala education room. Lunch on your own. Afternoon <span class="tbc">(time to be confirmed)</span>: Eliana Hercz, <a href="https://norskpen.no/">Norsk PEN</a> and UngYtring, on ytringsfrihet og ytringsansvar, freedom and responsibility of expression.</p>
+          <p class="what">7:30 pm welcome dinner at Festningen Restaurant, <a href="https://www.google.com/maps/search/?api=1&amp;query=Festningen+Restaurant%2C+Oslo">Akershus Fortress</a>, on the covered terrace. Bring a layer.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-10">
+          <div class="when">Tue, Aug 10</div>
+          <div><p class="where"><a href="https://mf.no/en">MF Norwegian School of Theology, Religion and Society</a> <span class="tbc">(rooms to be confirmed)</span></p>
+          <p class="what">Morning <span class="tbc">(time to be confirmed)</span>: Sturla Stålsett, rector of MF, on det livssynsåpne samfunn, the worldview-open society. Lunch on your own. Afternoon <span class="tbc">(time to be confirmed)</span>: Dr. Lars Laird Iversen on uenighetsfellesskap, the community of disagreement. Evening free.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-11">
+          <div class="when">Wed, Aug 11</div>
+          <div><p class="where">Oslo <span class="tbc">(venues to be confirmed)</span></p>
+          <p class="what">Morning <span class="tbc">(time to be confirmed)</span>: youth-led dialogue workshop with <a href="https://www.dialogpilotene.no/">Dialogpilotene</a>, led by Tonje Kristoffersen. Lunch on your own. 2 pm: Linda Noor, managing director of <a href="https://minotenk.no/">Minotenk</a>, with a panel from Muslimske veivisere <span class="tbc">(format to be confirmed)</span>. Evening <span class="tbc">(time to be confirmed)</span>: Dr. Anne Hege Grung, University of Oslo, on moral injury in dialogue. Dinner on your own.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-12">
+          <div class="when">Thu, Aug 12</div>
+          <div><p class="where"><a href="https://www.hlsenteret.no/">Center for Studies of the Holocaust and Religious Minorities (HL-senteret)</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Grande%2C+Huk+Aveny+56%2C+Oslo">Villa Grande, Huk Aveny 56, Bygdøy</a></p>
+          <p class="what">Check out of the Plaza by 8:30 am and bring all your luggage. Taxis to Bygdøy; the Center locks our suitcases in its office for the day. 9 am to 12 pm in the Old Library with Steinar Ims: the Center's educational work, a conversation with a speaker from Human-Etisk Forbund, and Jewish Pathfinders <span class="tbc">(speakers to be confirmed)</span>. Group lunch at the Center café <span class="tbc">(to be confirmed)</span>. Free time on Bygdøy. 4:30 pm minibus from the Center to the Utøya pier.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="leg abroad" id="utoya">
+      <div class="leg-title"><h3>Utøya</h3><span class="stay"><a href="https://www.utoya.no/">Utøya</a> cabins, Aug 12 to 13</span></div>
+      <ul class="days">
+        <li class="day" data-start="2027-08-12" data-end="2027-08-12">
+          <div class="when">Thu, Aug 12</div>
+          <div><p class="where">Utøya</p>
+          <p class="what">5:30 pm boat to the island. It is an open boat, so we stand on deck with our luggage. Dinner on Utøya by 6:30 pm. Two people share a bedroom in the cabins.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-13">
+          <div class="when">Fri, Aug 13</div>
+          <div><p class="where">Utøya, then Oslo</p>
+          <p class="what">8 am breakfast. 9 am introduction. 9:45 am guided tour of the island. 11:30 am lunch. 12:15 pm how the Democracy Learning Centre developed after 22 July. 12:45 pm witness conversation, with a short break, to about 2:30 pm. 2:30 pm reflection on hate speech, democratic engagement, and our experiences. 3:30 pm boat back, then a shuttle to the Plaza in Oslo, where the hotel holds our luggage.</p>
+          <p class="what">Evening synthesis dinner near Oslo Central Station <span class="tbc">(venue to be confirmed)</span>. About 11 pm night train to Bergen <span class="tbc">(time to be confirmed)</span>. Two people share a compartment.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="leg abroad" id="bergen">
+      <div class="leg-title"><h3>Bergen</h3><span class="stay"><a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-bergen">Radisson Blu Royal</a>, Aug 14 to 16</span></div>
+      <ul class="days">
+        <li class="day free" data-start="2027-08-14">
+          <div class="when">Sat, Aug 14</div>
+          <div><p class="where">Bergen</p>
+          <p class="what">About 7 am arrive Bergen <span class="tbc">(time to be confirmed)</span>. Breakfast on your own; the Grand Hotel Terminus offers night-train passengers a discounted breakfast. Leave your bags at the <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-bergen">Radisson Blu Royal</a> (<a href="https://www.google.com/maps/search/?api=1&amp;query=Dreggsallmenningen+1%2C+Bergen">Dreggsallmenningen 1</a>, Bryggen). Check-in at 4 pm. The rest of the day is free.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-15">
+          <div class="when">Sun, Aug 15</div>
+          <div><p class="where">Radisson Blu Royal meeting room</p>
+          <p class="what">9 am to 12 pm. Bergen debrief with Hans and Ryan. No coffee is served; bring your own. Afternoon free, with optional excursions at your own cost. Evening farewell dinner at Bryggeloftet, <a href="https://www.google.com/maps/search/?api=1&amp;query=Bryggen+11%2C+Bergen">Bryggen 11</a> <span class="tbc">(time to be confirmed)</span>.</p></div>
+        </li>
+        <li class="day" data-start="2027-08-16">
+          <div class="when">Mon, Aug 16</div>
+          <div><p class="where">Bergen to Minneapolis–St. Paul</p>
+          <p class="what">Breakfast at the hotel. Minibus to Bergen Airport <span class="tbc">(time to be confirmed)</span>. 10:45 am depart Bergen on Delta 9466. 2:40 pm depart Amsterdam on Delta 165. 4:38 pm arrive MSP <span class="tbc">(flights to be confirmed)</span>.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="leg" id="minnesota-after">
+      <div class="leg-title"><h3>Minnesota</h3><span class="stay">After we return</span></div>
+      <ul class="days">
+        <li class="day" data-start="2027-08-17" data-end="2027-12-31">
+          <div class="when">Fall 2027</div>
+          <div><p class="where">St. Thomas</p>
+          <p class="what">A brief reflective report and an update on your plan <span class="tbc">(date to be confirmed)</span>.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="links" aria-labelledby="links-title">
+    <h2 id="links-title">Links</h2>
+    <ul class="link-list">
+      <li><a href="#">Canvas site<span class="note">Link coming</span></a></li>
+      <li><a href="https://www.22julisenteret.no/en/read-more">22 July Centre: read more<span class="note">Background reading before Utøya</span></a></li>
+      <li><a href="https://www.utoya.no/">Utøya</a></li>
+      <li><a href="https://www.hlsenteret.no/">HL-senteret</a></li>
+      <li><a href="https://peace.no/">Nansen Center for Peace and Dialogue</a></li>
+      <li><a href="https://www.nobelpeacecenter.org/en">Nobel Peace Center</a></li>
+      <li><a href="https://www.dialogpilotene.no/">Dialogpilotene (The Dialogue Pilots)</a></li>
+      <li><a href="https://minotenk.no/">Minotenk</a></li>
+      <li><a href="https://wise.com/us/currency-converter/usd-to-nok-rate?amount=10">Currency converter<span class="note">US dollars to Norwegian kroner</span></a></li>
+      <li><a href="https://www.vy.no/en">Vy<span class="note">Norwegian trains, including the night train to Bergen</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Disagreement &amp; Dignity Faculty Seminar, College of Arts and Sciences, University of St. Thomas. Directors: Hans Gustafson and Ryan Dulkin.</p>
+  <p>Last updated December 10, 2026.</p>
+</footer>
+
+<script>
+  // Highlight today's row during the course and show a jump link.
+  (function () {
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    var rows = document.querySelectorAll(".day[data-start]");
+    for (var i = 0; i < rows.length; i++) {
+      var start = rows[i].getAttribute("data-start");
+      var end = rows[i].getAttribute("data-end") || start;
+      if (today >= start && today <= end) {
+        rows[i].classList.add("is-today");
+        rows[i].id = "today";
+        var tag = document.createElement("span");
+        tag.className = "today-tag";
+        tag.textContent = "Today";
+        rows[i].querySelector(".when").appendChild(tag);
+        var jump = document.getElementById("today-jump");
+        jump.href = "#today";
+        jump.classList.add("is-visible");
+        break;
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
